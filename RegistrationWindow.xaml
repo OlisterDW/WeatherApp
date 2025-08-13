@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WeatherApp"
         mc:Ignorable="d"
-        Title="RegistrationWindow" Height="300" Width="300">
+        Title="RegistrationWindow" Height="300" Width="360">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition/>
@@ -25,61 +25,63 @@
         
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
 
             <Label Grid.Column ="0"
                         Content="Логин" 
-                        HorizontalContentAlignment="Center" 
+                        HorizontalContentAlignment="Left" 
                         VerticalContentAlignment="Center"
-                        FontSize="15"></Label>
+                        FontSize="13"></Label>
 
             <TextBox Grid.Column ="1"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
-                                Margin="5 5 5 5"
+                                Margin="5"
                                 x:Name="login_TextBox"/>
         </Grid>
         
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
 
             <Label Grid.Column ="0"
                        Content="Пароль" 
-                       HorizontalContentAlignment="Center" 
+                       HorizontalContentAlignment="Left" 
                        VerticalContentAlignment="Center"
-                       FontSize="15"></Label>
+                       FontSize="13"></Label>
             <TextBox Grid.Column ="1"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
-                                Margin="5 5 5 5"
+                                Margin="5"
                                 x:Name="password_TextBox"/>
         </Grid>
 
         <Grid Grid.Row="3">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
 
             <Label Grid.Column ="0"
                         Content="Повторить пароль" 
-                        HorizontalContentAlignment="Center" 
+                        HorizontalContentAlignment="Left" 
                         VerticalContentAlignment="Center"
-                        FontSize="15"></Label>
+                        FontSize="13"></Label>
             <TextBox Grid.Column ="1"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
-                                Margin="5 5 5 5"
+                                Margin="5"
                                 x:Name="confirmPassword_TextBox"/>
         </Grid>
 
         <Button Grid.Row="4" 
                         Content="Зарегистрироваться"
-                        x:Name="register_Button" Click="Register_Button_Click"/>
+                        x:Name="register_Button" 
+                        Margin="10"
+                        Click="Register_Button_Click"/>
     </Grid>
 </Window>

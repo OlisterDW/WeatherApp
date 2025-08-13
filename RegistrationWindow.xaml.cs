@@ -1,16 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
 namespace WeatherApp
 {
@@ -19,6 +7,7 @@ namespace WeatherApp
     /// </summary>
     public partial class RegistrationWindow : Window
     {
+        private UsersStorage usersStorage { get; } = new UsersStorage();
         public RegistrationWindow()
         {
             InitializeComponent();
@@ -29,12 +18,25 @@ namespace WeatherApp
             var login = login_TextBox.Text;
             var password = password_TextBox.Text;
             var confirmPassword = confirmPassword_TextBox.Text;
+            if (login == "" || password == "" || confirmPassword =="")
+            {
+                MessageBox.Show("Заполните все поля");
+                return;
+            }
             if (password != confirmPassword)
             {
                 MessageBox.Show("Пароли не совпадают");
                 return;
             }
-            User user = new User(login, password);
+            User user = new User(login, password, true, true);
+
+            var existingUser = usersStorage.GetAllUsers().FirstOrDefault(x=>x.Login == user.Login);
+            if (existingUser != null)
+            {
+                MessageBox.Show("Такой пользователь уже существует");
+                return;
+            }
+            usersStorage.Add(user);
             MessageBox.Show("Регистрация успешно завершена");
             Close();
         }

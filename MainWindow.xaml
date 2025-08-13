@@ -17,11 +17,35 @@
             <ColumnDefinition Width="1*"/>
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
-        <Label x:Name="LoginName_Label" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center" Content ="Имя"></Label>
-        <Label x:Name="PersonalAccount_Label" Grid.Column="2" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Личный кабинет"></Label>
-        <Button x:Name="SignOut_Button" Content="Выйти" Grid.Row="0" Grid.Column="1"/>
-        <Button x:Name="Registration_Button" Content="Регистрация" Grid.Row="1" Grid.Column="2" Click="RegistrationButton_Click"/>
-        <Button x:Name="SignIn_Button" Content="Вход" Grid.Row="1" Grid.Column="1"/>
+        <Label x:Name="LoginName_Label" 
+               Grid.Row="0" Grid.Column="0" 
+               HorizontalAlignment="Right" 
+               VerticalAlignment="Center" 
+               Content ="Имя"></Label>
+        <Label x:Name="PersonalAccount_Label" 
+                    Grid.Column="2" 
+                    Grid.Row="0" 
+                    HorizontalAlignment="Center" 
+                    VerticalAlignment="Center" 
+                    Content="Личный кабинет"></Label>
+        <Button x:Name="SignOut_Button" 
+                    Content="Выйти" Grid.Row="0" 
+                    Grid.Column="1" 
+                    Visibility="Hidden" 
+                    Margin ="3"
+                    Click="SignOut_Button_Click"/>
+        <Button x:Name="Registration_Button" 
+                Content="Регистрация" 
+                Grid.Row="0" 
+                Grid.Column="2"
+                Click="RegistrationButton_Click"
+                 Margin ="3"/>
+        <Button x:Name="SignIn_Button" Margin ="3" 
+                        Content="Вход" 
+                        Grid.Row="0" 
+                        Grid.Column="1"
+                        Click="SignIn_Button_Click"/>
+                        
     </Grid>
     
 </Window>
