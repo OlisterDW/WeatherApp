@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
 
 namespace WeatherApp
 {
@@ -9,6 +10,8 @@ namespace WeatherApp
         public MainWindow()
         {
             InitializeComponent();
+            weeklyWeather_ListBox.ItemsSource = WeatherInfoStorage.GetWeeklyWeatherInfo();
+
             Loaded += MainWindow_Loaded;
             Closed += MainWindow_Closed;
         }
@@ -68,6 +71,14 @@ namespace WeatherApp
             {
                 UnAuthorized();
             }
+        }
+
+        private void DayOfWeekButton_Click(object sender, RoutedEventArgs e)
+        {
+            var dayWeather = (sender as Button).DataContext as DayForecastModel;
+            Details_Stackpanel.DataContext = dayWeather;
+            HourlyForecast_Grid.ItemsSource = dayWeather.hourlyForecasts;
+            MonitoringPeriod_Label.Content = $"Weather forecast {dayWeather.Date.AddDays(-3):dd MMMM} - {dayWeather.Date.AddDays(3):dd MMMM}";
         }
 
         private void SignOut_Button_Click(object sender, RoutedEventArgs e)

@@ -5,47 +5,148 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WeatherApp"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="WeatherApp" Height="600" Width="1050" WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition/>
-            <RowDefinition/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
             <RowDefinition Height="10*"/>
          </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="6*"/>
-            <ColumnDefinition Width="1*"/>
-            <ColumnDefinition Width="2*"/>
-        </Grid.ColumnDefinitions>
-        <Label x:Name="LoginName_Label" 
-               Grid.Row="0" Grid.Column="0" 
-               HorizontalAlignment="Right" 
-               VerticalAlignment="Center" 
-               Content ="Имя"></Label>
-        <Label x:Name="PersonalAccount_Label" 
-                    Grid.Column="2" 
-                    Grid.Row="0" 
-                    HorizontalAlignment="Center" 
-                    VerticalAlignment="Center" 
-                    Content="Личный кабинет"></Label>
-        <Button x:Name="SignOut_Button" 
-                    Content="Выйти" Grid.Row="0" 
-                    Grid.Column="1" 
-                    Visibility="Hidden" 
-                    Margin ="3"
-                    Click="SignOut_Button_Click"/>
-        <Button x:Name="Registration_Button" 
-                Content="Регистрация" 
-                Grid.Row="0" 
-                Grid.Column="2"
-                Click="RegistrationButton_Click"
-                 Margin ="3"/>
-        <Button x:Name="SignIn_Button" Margin ="3" 
-                        Content="Вход" 
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="6*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+            <Label Grid.Row="0" Grid.Column="0" 
+                        Content ="Synoptic diagnose"
+                        HorizontalAlignment="Left" ></Label>
+            <Label Grid.Row="0" Grid.Column="1" 
+            Content ="Weather"
+            HorizontalAlignment="Center" ></Label>
+            <Label x:Name="LoginName_Label" 
+                       Grid.Row="0" Grid.Column="2" 
+                       HorizontalAlignment="Right" 
+                       VerticalAlignment="Center" 
+                       Content ="Имя"></Label>
+            <Label x:Name="PersonalAccount_Label" 
+                        Grid.Column="4" 
                         Grid.Row="0" 
-                        Grid.Column="1"
-                        Click="SignIn_Button_Click"/>
-                        
-    </Grid>
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center" 
+                        Content="Личный кабинет"></Label>
+            <Button x:Name="SignOut_Button" 
+                            Content="Выйти" Grid.Row="0" 
+                            Grid.Column="5" 
+                            Visibility="Hidden" 
+                            Margin ="3"
+                            Click="SignOut_Button_Click"/>
+            <Button x:Name="Registration_Button" 
+                            Content="Регистрация" 
+                            Grid.Row="0" 
+                            Grid.Column="4"
+                            Click="RegistrationButton_Click"
+                             Margin ="3"/>
+            <Button x:Name="SignIn_Button" Margin ="3" 
+                            Content="Вход" 
+                            Grid.Row="0" 
+                            Grid.Column="3"
+                            Click="SignIn_Button_Click"/>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="5*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="1"
+                        Width="25" Height="25"
+                        Margin="5"
+                        HorizontalAlignment="Left"></Button>
+            <Label x:Name="MonitoringPeriod_Label" Grid.Column="2"
+                        HorizontalAlignment="Left"
+                        Margin="5"></Label>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="10*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Row="0">
+                <Button Content="Home" Height="60" Margin="5"></Button>
+                <Button Content="Location" Height="60" Margin="5"></Button>
+                <Button Content="Settings" Height="60" Margin="5"></Button>
+                <Button Content="Close" Height="60" Margin="5"></Button>
+            </StackPanel>
+            
+            <Grid Grid.Column="2">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="4*" />
+                    <RowDefinition Height="3*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="3*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column ="0" x:Name="Details_Stackpanel" Orientation="Vertical">
+                        <Label Content="{Binding Path=Date}" ContentStringFormat="{}{0:d MMMM}" />
+                        <Label Content="{Binding Path=Date}" ContentStringFormat="{}{0:dddd}" />
+                        <Label Content="{Binding Path=MaxTemperature}" ContentStringFormat="max temp {0} °C"/>
+                        <Label Content="{Binding Path=MinTemperature}" ContentStringFormat="min temp {0} °C"/>
+                        <Label Content="{Binding Path=Weather}"/>
+                        <Label Content="{Binding Path=WindDirection}"/>
+                        <Label Content="{Binding Path=WindSpeed}"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Column="1" x:Name="HourlyForecast_Grid" Margin="5" CanUserAddRows="false" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Width="*" Header="Time" Binding="{Binding Path=Time, StringFormat=\{0:h\\:00\}}"/>
+                            <DataGridTextColumn Width="*" Header="Temp" Binding="{Binding Path=Temperature}"/>
+                            <DataGridTextColumn Width="*" Header="Apparent" Binding="{Binding Path=ApparentTemperature}"/>
+                            <DataGridTextColumn Width="*" Header="Humility" Binding="{Binding Path=RelativeHumidity}"/>
+                            <DataGridTextColumn Width="*" Header="Pressure" Binding="{Binding Path=SurfasePressure}" />
+                            <DataGridTextColumn Width="*" Header="Wind Speed" Binding = "{Binding Path=WindSpeed}" />
+                            <DataGridTextColumn Header="Direction" Binding = "{Binding Path=WindDirection}" />
+                            <DataGridTextColumn Header="Weather" Binding = "{Binding Path=Weather}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    
+                </Grid>
+
+                <ListBox x:Name="weeklyWeather_ListBox" Grid.Row="1">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Button  Click ="DayOfWeekButton_Click" Height="110" Width="100" Margin="5">
+                                <StackPanel Orientation="Vertical">
+                                    <Label Content="{Binding Path=Date}" ContentStringFormat="{}{0:d MMMM}" />
+                                    <Label Content="{Binding Path=Date}" ContentStringFormat="{}{0:dddd}" />
+                                    <Label Content="{Binding Path=MaxTemperature}" ContentStringFormat="max temp {0} °C"/>
+                                    <Label Content="{Binding Path=MinTemperature}" ContentStringFormat="min temp {0} °C"/>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Grid>
+        
+
+        </Grid>
     
 </Window>
